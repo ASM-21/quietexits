@@ -1,0 +1,13 @@
+# Source data is never committed: CC-BY-NC and unlicensed upstreams.
+data/cache/
+*.parquet
+
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+.venv/
+.DS_Store

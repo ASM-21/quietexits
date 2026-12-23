@@ -1,0 +1,1535 @@
+{
+  "meta": {
+    "crunchbase_snapshot": "2015-12-04",
+    "n_companies": 66368,
+    "n_rounds": 114949,
+    "n_cohort": 32314,
+    "n_yc_companies": 6144,
+    "n_investor_edges_raw": 168647,
+    "n_investor_edges_usable": 168522,
+    "acq_price_disclosure_rate": 0.279,
+    "sources": {
+      "cb_companies": {
+        "url": "https://raw.githubusercontent.com/notpeter/crunchbase-data/be8711fd4ee6b81110d243eb887ccc6bc8513601/companies.csv",
+        "sha256": "3d3a8f386f1cd64e65b6f7a4cb57b464d5ed448202c0df45d9f80645d70e2354",
+        "licence": "CC-BY-NC-4.0 (Crunchbase)"
+      },
+      "cb_rounds": {
+        "url": "https://raw.githubusercontent.com/notpeter/crunchbase-data/be8711fd4ee6b81110d243eb887ccc6bc8513601/rounds.csv",
+        "sha256": "89f575ed0d850e2890e903cde0bca8bdf66b028cac6fa298d534a252d6517315",
+        "licence": "CC-BY-NC-4.0 (Crunchbase)"
+      },
+      "cb_acquisitions": {
+        "url": "https://raw.githubusercontent.com/notpeter/crunchbase-data/be8711fd4ee6b81110d243eb887ccc6bc8513601/acquisitions.csv",
+        "sha256": "5bef083fa9b47089ee084a5a1a24f7cda0d7bf6b873bfa7cd31db5d8f4f50330",
+        "licence": "CC-BY-NC-4.0 (Crunchbase)"
+      },
+      "cb_investments": {
+        "url": "https://raw.githubusercontent.com/notpeter/crunchbase-data/be8711fd4ee6b81110d243eb887ccc6bc8513601/investments.csv",
+        "sha256": "9980cc2c62e22021b2c32b04ee71e5b76db8f27f47f0f7bd7f519f07789b3ca7",
+        "licence": "CC-BY-NC-4.0 (Crunchbase)"
+      },
+      "yc_all": {
+        "url": "https://raw.githubusercontent.com/yc-oss/api/71f7ca06cb32aaed75dd7b2fbbb410d55a00a42c/companies/all.json",
+        "sha256": "1a9e6c3ca2192c6724c03a8510dfcdc5f94ca4e44ccf9788bd54bcd37975cb87",
+        "licence": "none stated (upstream repo has no LICENSE file)"
+      },
+      "shiller": {
+        "url": "https://raw.githubusercontent.com/datasets/s-and-p-500/6dd5b39e29b08ee94e1ba708634563f35c834889/data/data.csv",
+        "sha256": "c46d7d5b379c681a7cad842821ea2cab8c58e8c0702d1319a9d09df5ab118876",
+        "licence": "ODC-PDDL-1.0"
+      }
+    }
+  },
+  "track1_validation": {
+    "n_checks": 16,
+    "n_failed": 0,
+    "checks": [
+      {
+        "name": "company_id_unique",
+        "kind": "structural",
+        "passed": true,
+        "detail": "0 duplicate company ids",
+        "value": null,
+        "expected": null
+      },
+      {
+        "name": "round_id_unique",
+        "kind": "structural",
+        "passed": true,
+        "detail": "0 duplicate round ids",
+        "value": null,
+        "expected": null
+      },
+      {
+        "name": "rounds_map_to_companies",
+        "kind": "structural",
+        "passed": true,
+        "detail": "every round belongs to a company in the company frame",
+        "value": null,
+        "expected": null
+      },
+      {
+        "name": "no_future_rounds",
+        "kind": "structural",
+        "passed": true,
+        "detail": "latest round date 2015-12-04 00:00:00 vs snapshot 2015-12-04",
+        "value": null,
+        "expected": null
+      },
+      {
+        "name": "no_negative_amounts",
+        "kind": "structural",
+        "passed": true,
+        "detail": "no negative raise amounts",
+        "value": null,
+        "expected": null
+      },
+      {
+        "name": "outcome_labels_closed",
+        "kind": "structural",
+        "passed": true,
+        "detail": "outcome values: ['acquired', 'active', 'ipo', 'shutdown']",
+        "value": null,
+        "expected": null
+      },
+      {
+        "name": "cohort_durations_positive",
+        "kind": "structural",
+        "passed": true,
+        "detail": "all cohort durations are strictly positive",
+        "value": null,
+        "expected": null
+      },
+      {
+        "name": "acq_value_only_on_acquired",
+        "kind": "structural",
+        "passed": true,
+        "detail": "exit value attached only to acquisitions",
+        "value": null,
+        "expected": null
+      },
+      {
+        "name": "second_round_after_first",
+        "kind": "structural",
+        "passed": true,
+        "detail": "no company raises its second round before its first",
+        "value": null,
+        "expected": null
+      },
+      {
+        "name": "yc_no_rounds",
+        "kind": "structural",
+        "passed": true,
+        "detail": "YC source carries no round data, as documented",
+        "value": null,
+        "expected": null
+      },
+      {
+        "name": "founding_year_coverage",
+        "kind": "structural",
+        "passed": true,
+        "detail": "51031/66368 companies have a usable founding year",
+        "value": 0.7689,
+        "expected": null
+      },
+      {
+        "name": "acq_price_disclosure_rate",
+        "kind": "structural",
+        "passed": true,
+        "detail": "acquisition price disclosed for 27.9% of acquisitions (this is the sample-selection problem track 2 is built around)",
+        "value": 0.279,
+        "expected": null
+      },
+      {
+        "name": "round_amount_coverage",
+        "kind": "structural",
+        "passed": true,
+        "detail": "82.6% of rounds report a raise amount",
+        "value": 0.8261,
+        "expected": null
+      },
+      {
+        "name": "seed_to_series_a_rate",
+        "kind": "external",
+        "passed": true,
+        "detail": "19.1% of seed-first cohort companies later record a Series A; published industry estimates for the era sit roughly in the 15-30% band",
+        "value": 0.1913,
+        "expected": "0.15-0.30 (order of magnitude only)"
+      },
+      {
+        "name": "bay_area_dollar_share_us",
+        "kind": "external",
+        "passed": true,
+        "detail": "Bay Area captures 29.3% of US venture dollars in the parsed data; industry reporting for the period puts it around 35-45%",
+        "value": 0.2934,
+        "expected": "0.35-0.45"
+      },
+      {
+        "name": "yc_shutdown_rate_mature_batches",
+        "kind": "external",
+        "passed": true,
+        "detail": "32.0% of YC companies from 2005-2019 batches are labelled Inactive",
+        "value": 0.3199,
+        "expected": "broad plausibility band only"
+      }
+    ]
+  },
+  "track2_power_law": {
+    "n_disclosed_exit_values": 1548,
+    "power_law_fit": {
+      "alpha": 2.0205434286878052,
+      "xmin": 260000000.0,
+      "n_tail": 468,
+      "ks_distance": 0.035787662976151546
+    },
+    "lognormal_comparison": {
+      "loglik_ratio_R": -3.2434709865922287,
+      "p_value": 0.08283805878017217,
+      "favours": "lognormal",
+      "decisive": false,
+      "lognormal_mu": 15.110262116111993,
+      "lognormal_sigma": 2.4308090939699865,
+      "n_tail": 468
+    },
+    "concentration_disclosed_only": {
+      "top_1pct_share": 0.21314974787457602,
+      "top_5pct_share": 0.5034461790080847,
+      "top_10pct_share": 0.6471020083390762,
+      "mean": 404842091.1802326,
+      "median": 120000000.0,
+      "mean_over_median": 3.3736840931686047,
+      "gini": 0.7520095816151157
+    },
+    "disclosure_bias": {
+      "n_disclosed": 1418,
+      "n_undisclosed": 3372,
+      "disclosure_rate": 0.29603340292275576,
+      "median_raised_disclosed": 18749932.83454638,
+      "median_raised_undisclosed": 7499999.999999999,
+      "median_ratio": 2.499991044606184,
+      "mannwhitney_p": 2.454880938262394e-80,
+      "disclosure_is_random": false
+    },
+    "sector_tails": {
+      "by_sector": {
+        "biotech_health": {
+          "n_disclosed_exits": 311,
+          "alpha": 2.215,
+          "alpha_ci": [
+            1.9657,
+            2.5329
+          ],
+          "xmin_usd": 361180000.0,
+          "n_tail": 111,
+          "median_exit_usd": 230000000.0,
+          "mean_over_median": 2.26,
+          "top_1pct_share": 0.165,
+          "acq_price_disclosure_rate": 0.4424
+        },
+        "consumer_media": {
+          "n_disclosed_exits": 231,
+          "alpha": 2.1252,
+          "alpha_ci": [
+            1.6015,
+            2.5607
+          ],
+          "xmin_usd": 340000000.0,
+          "n_tail": 40,
+          "median_exit_usd": 60000000.0,
+          "mean_over_median": 5.304,
+          "top_1pct_share": 0.336,
+          "acq_price_disclosure_rate": 0.2555
+        },
+        "enterprise_software": {
+          "n_disclosed_exits": 243,
+          "alpha": 1.8663,
+          "alpha_ci": [
+            1.7536,
+            2.1524
+          ],
+          "xmin_usd": 125000000.0,
+          "n_tail": 126,
+          "median_exit_usd": 130000000.0,
+          "mean_over_median": 3.503,
+          "top_1pct_share": 0.178,
+          "acq_price_disclosure_rate": 0.238
+        },
+        "hardware_deeptech": {
+          "n_disclosed_exits": 186,
+          "alpha": 2.009,
+          "alpha_ci": [
+            1.7702,
+            2.3287
+          ],
+          "xmin_usd": 200000000.0,
+          "n_tail": 69,
+          "median_exit_usd": 130000000.0,
+          "mean_over_median": 3.155,
+          "top_1pct_share": 0.1927,
+          "acq_price_disclosure_rate": 0.357
+        },
+        "other": {
+          "n_disclosed_exits": 105,
+          "alpha": 1.8978,
+          "alpha_ci": [
+            1.4315,
+            2.3502
+          ],
+          "xmin_usd": 175000000.0,
+          "n_tail": 38,
+          "median_exit_usd": 90700000.0,
+          "mean_over_median": 3.473,
+          "top_1pct_share": 0.1043,
+          "acq_price_disclosure_rate": 0.2253
+        },
+        "software_other": {
+          "n_disclosed_exits": 336,
+          "alpha": 2.0467,
+          "alpha_ci": [
+            1.7991,
+            2.3828
+          ],
+          "xmin_usd": 170000000.0,
+          "n_tail": 108,
+          "median_exit_usd": 83000000.0,
+          "mean_over_median": 3.32,
+          "top_1pct_share": 0.1928,
+          "acq_price_disclosure_rate": 0.2763
+        }
+      },
+      "widest_alpha_gap": {
+        "sectors": [
+          "enterprise_software",
+          "biotech_health"
+        ],
+        "alpha_difference": 0.3232,
+        "ci_naive_95": [
+          -0.0511,
+          0.6958
+        ],
+        "n_pairwise_comparisons": 15,
+        "ci_family_wise": [
+          -0.1352,
+          0.8711
+        ],
+        "distinguishable": false
+      },
+      "level_gap": {
+        "sectors": [
+          "consumer_media",
+          "biotech_health"
+        ],
+        "median_exit_ratio": 3.83
+      },
+      "verdict": "sectors differ in level, not in tail shape: once the comparison is corrected for having picked the widest of fifteen pairs, no two sectors have distinguishable exponents, while median exit values differ by 3.8x",
+      "caveat": "Disclosure rates differ by sector too (biotech discloses a price for 44% of acquisitions versus 24% for enterprise software), so cross-sector comparisons are between differently-selected samples, not between sectors as such."
+    },
+    "portfolio_view": {
+      "n_cohort_shutdowns": 4162,
+      "n_cohort_undisclosed_acquisitions": 3286,
+      "floor_assumption": {
+        "top_1pct_share": 0.5274197157984651,
+        "top_5pct_share": 0.8621558013022524,
+        "top_10pct_share": 0.978171647347119,
+        "mean": 51399514.78448766,
+        "median": 1e-09,
+        "mean_over_median": 5.1399514784487656e+16,
+        "gini": 0.9585422163080385
+      },
+      "median_proxy_assumption": {
+        "top_1pct_share": 0.2942373317452539,
+        "top_5pct_share": 0.480980166127882,
+        "top_10pct_share": 0.5538228393334635,
+        "mean": 92133507.73342432,
+        "median": 20000000.0,
+        "mean_over_median": 4.606675386671216,
+        "gini": 0.7202221003270906
+      }
+    }
+  },
+  "track3_survival": {
+    "primary_specification": "fixed 48-month exposure window logit; no shutdown date required",
+    "headline_fixed_window": {
+      "window_months": 48,
+      "n": 8241,
+      "n_shutdown": 860,
+      "reference_group": "fast_lt12m",
+      "odds_ratios_vs_fast": {
+        "mid_12_24m": {
+          "odds_ratio": 0.9673,
+          "ci": [
+            0.7983,
+            1.172
+          ],
+          "p": 0.7339965756587339
+        },
+        "slow_gt24m": {
+          "odds_ratio": 1.2284,
+          "ci": [
+            0.8945,
+            1.6871
+          ],
+          "p": 0.2037276258182129
+        }
+      },
+      "raw_shutdown_rate_by_group": {
+        "fast_lt12m": {
+          "rate": 0.1163,
+          "n": 3260
+        },
+        "mid_12_24m": {
+          "rate": 0.1001,
+          "n": 2798
+        },
+        "slow_gt24m": {
+          "rate": 0.0921,
+          "n": 2183
+        }
+      },
+      "pseudo_r2": 0.0294
+    },
+    "window_sensitivity": {
+      "window_36m": {
+        "slow_vs_fast_odds_ratio": 1.107,
+        "ci": [
+          0.8228,
+          1.4893
+        ],
+        "n": 10558,
+        "n_shutdown": 982
+      },
+      "window_48m": {
+        "slow_vs_fast_odds_ratio": 1.2284,
+        "ci": [
+          0.8945,
+          1.6871
+        ],
+        "n": 8241,
+        "n_shutdown": 860
+      },
+      "window_60m": {
+        "slow_vs_fast_odds_ratio": 1.2051,
+        "ci": [
+          0.8548,
+          1.699
+        ],
+        "n": 6295,
+        "n_shutdown": 704
+      },
+      "window_72m": {
+        "slow_vs_fast_odds_ratio": 1.1066,
+        "ci": [
+          0.7409,
+          1.653
+        ],
+        "n": 4670,
+        "n_shutdown": 539
+      }
+    },
+    "n_companies": 14658,
+    "n_shutdowns": 1112,
+    "kaplan_meier_60m": {
+      "fast_lt12m": {
+        "n": 5183,
+        "n_shutdown": 470,
+        "survival_at_60m": 0.9006,
+        "median_months_to_second_round": 7.0
+      },
+      "mid_12_24m": {
+        "n": 4927,
+        "n_shutdown": 374,
+        "survival_at_60m": 0.9102,
+        "median_months_to_second_round": 16.95
+      },
+      "slow_gt24m": {
+        "n": 4548,
+        "n_shutdown": 268,
+        "survival_at_60m": 0.9165,
+        "median_months_to_second_round": 34.43
+      }
+    },
+    "cox_shutdown": {
+      "n": 14658,
+      "n_events": 1112,
+      "concordance": 0.6192,
+      "coefficients": {
+        "velocity_group_mid_12_24m": {
+          "hazard_ratio": 0.915,
+          "ci_low": 0.8068,
+          "ci_high": 1.0376,
+          "p": 0.16620991153731723
+        },
+        "velocity_group_slow_gt24m": {
+          "hazard_ratio": 0.8775,
+          "ci_low": 0.7604,
+          "ci_high": 1.0127,
+          "p": 0.073960809472869
+        },
+        "sector_commerce": {
+          "hazard_ratio": 1.3659,
+          "ci_low": 1.1024,
+          "ci_high": 1.6923,
+          "p": 0.0043445584103407354
+        },
+        "sector_consumer_media": {
+          "hazard_ratio": 1.7046,
+          "ci_low": 1.4469,
+          "ci_high": 2.0082,
+          "p": 1.7982093267441964e-10
+        },
+        "sector_enterprise_software": {
+          "hazard_ratio": 0.6561,
+          "ci_low": 0.5373,
+          "ci_high": 0.801,
+          "p": 3.510275011032627e-05
+        },
+        "sector_fintech": {
+          "hazard_ratio": 1.0814,
+          "ci_low": 0.8103,
+          "ci_high": 1.4433,
+          "p": 0.5950356244616322
+        },
+        "sector_hardware_deeptech": {
+          "hazard_ratio": 1.0403,
+          "ci_low": 0.857,
+          "ci_high": 1.2628,
+          "p": 0.6896433799839465
+        },
+        "sector_other": {
+          "hazard_ratio": 1.2493,
+          "ci_low": 0.987,
+          "ci_high": 1.5812,
+          "p": 0.06412784546038437
+        },
+        "sector_software_other": {
+          "hazard_ratio": 1.1152,
+          "ci_low": 0.9373,
+          "ci_high": 1.3269,
+          "p": 0.21865731268337088
+        },
+        "sector_unknown": {
+          "hazard_ratio": 6.7736,
+          "ci_low": 4.4835,
+          "ci_high": 10.2335,
+          "p": 1.0192177291329764e-19
+        },
+        "vintage_year": {
+          "hazard_ratio": 0.9742,
+          "ci_low": 0.9561,
+          "ci_high": 0.9926,
+          "p": 0.0061165302074098135
+        },
+        "is_hub": {
+          "hazard_ratio": 1.1158,
+          "ci_low": 0.9762,
+          "ci_high": 1.2755,
+          "p": 0.10813065707273846
+        },
+        "log_first_round_amount": {
+          "hazard_ratio": 0.982,
+          "ci_low": 0.963,
+          "ci_high": 1.0014,
+          "p": 0.06877442095515421
+        },
+        "has_first_amount": {
+          "hazard_ratio": 1.4134,
+          "ci_low": 1.0525,
+          "ci_high": 1.8979,
+          "p": 0.0214324941808561
+        }
+      }
+    },
+    "cox_exit_competing": {
+      "n": 14658,
+      "n_events": 3136,
+      "concordance": 0.6011,
+      "coefficients": {
+        "velocity_group_mid_12_24m": {
+          "hazard_ratio": 1.0562,
+          "ci_low": 0.9732,
+          "ci_high": 1.1462,
+          "p": 0.19029894595936914
+        },
+        "velocity_group_slow_gt24m": {
+          "hazard_ratio": 1.2211,
+          "ci_low": 1.1149,
+          "ci_high": 1.3373,
+          "p": 1.6698715287153904e-05
+        },
+        "sector_commerce": {
+          "hazard_ratio": 0.8324,
+          "ci_low": 0.7097,
+          "ci_high": 0.9763,
+          "p": 0.024115579917080125
+        },
+        "sector_consumer_media": {
+          "hazard_ratio": 1.042,
+          "ci_low": 0.9286,
+          "ci_high": 1.1692,
+          "p": 0.48415898740800434
+        },
+        "sector_enterprise_software": {
+          "hazard_ratio": 1.1167,
+          "ci_low": 1.0042,
+          "ci_high": 1.2418,
+          "p": 0.04155575300772379
+        },
+        "sector_fintech": {
+          "hazard_ratio": 1.0043,
+          "ci_low": 0.8312,
+          "ci_high": 1.2134,
+          "p": 0.9647069063481734
+        },
+        "sector_hardware_deeptech": {
+          "hazard_ratio": 0.7466,
+          "ci_low": 0.6593,
+          "ci_high": 0.8454,
+          "p": 4.083762375975367e-06
+        },
+        "sector_other": {
+          "hazard_ratio": 0.9159,
+          "ci_low": 0.7838,
+          "ci_high": 1.0702,
+          "p": 0.268581824008709
+        },
+        "sector_software_other": {
+          "hazard_ratio": 1.0217,
+          "ci_low": 0.9188,
+          "ci_high": 1.1362,
+          "p": 0.6916182278081562
+        },
+        "sector_unknown": {
+          "hazard_ratio": 0.3297,
+          "ci_low": 0.1305,
+          "ci_high": 0.8327,
+          "p": 0.018906625799316637
+        },
+        "vintage_year": {
+          "hazard_ratio": 1.032,
+          "ci_low": 1.0181,
+          "ci_high": 1.046,
+          "p": 5.0224133824858674e-06
+        },
+        "is_hub": {
+          "hazard_ratio": 1.4173,
+          "ci_low": 1.3132,
+          "ci_high": 1.5297,
+          "p": 3.39203346724426e-19
+        },
+        "log_first_round_amount": {
+          "hazard_ratio": 1.0887,
+          "ci_low": 1.0709,
+          "ci_high": 1.1069,
+          "p": 6.582194847789224e-24
+        },
+        "has_first_amount": {
+          "hazard_ratio": 0.3271,
+          "ci_low": 0.2532,
+          "ci_high": 0.4225,
+          "p": 1.178659990236858e-17
+        }
+      }
+    },
+    "cox_headline_slow_vs_fast_shutdown_hr": {
+      "hazard_ratio": 0.8775,
+      "ci_low": 0.7604,
+      "ci_high": 1.0127,
+      "p": 0.073960809472869
+    },
+    "cox_status": "NOT IDENTIFIED. The Cox model is retained for transparency but its estimate is an artefact of the assumed shutdown lag: see track 7's lag sweep, where the hazard ratio moves from 0.66 to 1.21 and changes sign. Do not quote it.",
+    "naive_specification_no_left_truncation": {
+      "slow_vs_fast_hazard_ratio": 0.5639,
+      "ci": [
+        0.4909,
+        0.6478
+      ],
+      "n": 14699
+    },
+    "lag_sensitivity": {
+      "lag_0m": {
+        "slow_vs_fast_hazard_ratio": 0.6553,
+        "ci": [
+          0.5309,
+          0.8089
+        ],
+        "n": 13944,
+        "n_events": 398
+      },
+      "lag_12m": {
+        "slow_vs_fast_hazard_ratio": 0.7965,
+        "ci": [
+          0.6912,
+          0.9179
+        ],
+        "n": 14658,
+        "n_events": 1112
+      },
+      "lag_18m": {
+        "slow_vs_fast_hazard_ratio": 0.8775,
+        "ci": [
+          0.7604,
+          1.0127
+        ],
+        "n": 14658,
+        "n_events": 1112
+      },
+      "lag_24m": {
+        "slow_vs_fast_hazard_ratio": 0.9854,
+        "ci": [
+          0.8523,
+          1.1392
+        ],
+        "n": 14658,
+        "n_events": 1112
+      },
+      "lag_36m": {
+        "slow_vs_fast_hazard_ratio": 1.2058,
+        "ci": [
+          1.0402,
+          1.3978
+        ],
+        "n": 14658,
+        "n_events": 1112
+      }
+    }
+  },
+  "track4_geography": {
+    "window": "Crunchbase portion covers first rounds 1995-2012 only; nothing here speaks to post-2015 dollars",
+    "first_round_premium": {
+      "n": 17362,
+      "log_coef": 0.267,
+      "pct_premium": 30.61,
+      "ci_pct": [
+        24.48,
+        37.04
+      ],
+      "p": 1.2657262236246398e-27,
+      "r2": 0.4566
+    },
+    "era_interaction_2008": {
+      "n": 17362,
+      "hub_premium_pre2008_pct": 1.41,
+      "hub_premium_post2008_pct": 51.22,
+      "interaction_log_coef": 0.3996,
+      "interaction_ci": [
+        0.3063,
+        0.4929
+      ],
+      "interaction_p": 4.7086704037124e-17,
+      "shrank": false
+    },
+    "velocity_premium": {
+      "n": 10265,
+      "hub_months_faster": 1.573,
+      "ci_months": [
+        0.876,
+        2.27
+      ],
+      "p": 9.669201930381904e-06
+    },
+    "outcome_by_location": {
+      "shares": {
+        "bay_area": {
+          "acquired": 0.2478,
+          "active": 0.5949,
+          "ipo": 0.0301,
+          "shutdown": 0.1272
+        },
+        "rest_of_us": {
+          "acquired": 0.1512,
+          "active": 0.6967,
+          "ipo": 0.0383,
+          "shutdown": 0.1138
+        }
+      },
+      "n": {
+        "bay_area": 5347,
+        "rest_of_us": 14578
+      }
+    },
+    "yc_modern_view": {
+      "bay_share_by_batch_year": {
+        "2007": 0.5938,
+        "2008": 0.5116,
+        "2009": 0.7381,
+        "2010": 0.7302,
+        "2011": 0.781,
+        "2012": 0.6644,
+        "2013": 0.7551,
+        "2014": 0.6118,
+        "2015": 0.5514,
+        "2016": 0.5446,
+        "2017": 0.4772,
+        "2018": 0.4946,
+        "2019": 0.3962,
+        "2020": 0.3927,
+        "2021": 0.2737,
+        "2022": 0.2864,
+        "2023": 0.4413,
+        "2024": 0.6085,
+        "2025": 0.6292,
+        "2026": 0.7467
+      },
+      "batch_sizes": {
+        "2007": 32,
+        "2008": 43,
+        "2009": 42,
+        "2010": 63,
+        "2011": 105,
+        "2012": 149,
+        "2013": 98,
+        "2014": 152,
+        "2015": 214,
+        "2016": 224,
+        "2017": 241,
+        "2018": 277,
+        "2019": 371,
+        "2020": 438,
+        "2021": 727,
+        "2022": 632,
+        "2023": 494,
+        "2024": 590,
+        "2025": 623,
+        "2026": 600
+      },
+      "linear_trend_per_year": -0.00051,
+      "bay_share_mean_2007_2019": 0.6038,
+      "bay_share_mean_2021_2026": 0.4976,
+      "outcome_mix_mature_batches": {
+        "bay_area": {
+          "acquired": 0.3032,
+          "active": 0.3367,
+          "ipo": 0.0136,
+          "shutdown": 0.3466
+        },
+        "elsewhere": {
+          "acquired": 0.1976,
+          "active": 0.5132,
+          "ipo": 0.0077,
+          "shutdown": 0.2815
+        }
+      },
+      "caveat": "YC location is self-reported current HQ from the public directory, not location at batch time, and YC's own selection changed over the period. No funding amounts exist in this source."
+    }
+  },
+  "track5_cycles": {
+    "scope_note": "Step-down rate, not down-round rate. The source data contains no valuations of any kind, so down rounds are not detectable from it.",
+    "n_ladder_pairs": 19012,
+    "n_all_pairs": 33072,
+    "years_covered": [
+      2003,
+      2015
+    ],
+    "overall_step_down_rate": 0.2595,
+    "overall_rate_clustered": {
+      "rate": 0.2595,
+      "n_pairs": 19012,
+      "n_companies": 11684,
+      "pairs_per_company": 1.63,
+      "ci_clustered": [
+        0.2533,
+        0.2656
+      ],
+      "se_inflation_vs_iid": 0.989
+    },
+    "annual": [
+      {
+        "year": 2003.0,
+        "n_pairs": 114,
+        "step_down_rate": 0.3947,
+        "median_ratio": 1.155,
+        "gs10": 4.015,
+        "gs10_change": -0.5958
+      },
+      {
+        "year": 2004.0,
+        "n_pairs": 188,
+        "step_down_rate": 0.3138,
+        "median_ratio": 1.3768,
+        "gs10": 4.2742,
+        "gs10_change": 0.2592
+      },
+      {
+        "year": 2005.0,
+        "n_pairs": 275,
+        "step_down_rate": 0.3018,
+        "median_ratio": 1.5385,
+        "gs10": 4.29,
+        "gs10_change": 0.0158
+      },
+      {
+        "year": 2006.0,
+        "n_pairs": 491,
+        "step_down_rate": 0.2281,
+        "median_ratio": 1.6393,
+        "gs10": 4.7917,
+        "gs10_change": 0.5017
+      },
+      {
+        "year": 2007.0,
+        "n_pairs": 893,
+        "step_down_rate": 0.2318,
+        "median_ratio": 1.6122,
+        "gs10": 4.6292,
+        "gs10_change": -0.1625
+      },
+      {
+        "year": 2008.0,
+        "n_pairs": 1053,
+        "step_down_rate": 0.2469,
+        "median_ratio": 1.6667,
+        "gs10": 3.6667,
+        "gs10_change": -0.9625
+      },
+      {
+        "year": 2009.0,
+        "n_pairs": 971,
+        "step_down_rate": 0.4315,
+        "median_ratio": 1.1111,
+        "gs10": 3.2567,
+        "gs10_change": -0.41
+      },
+      {
+        "year": 2010.0,
+        "n_pairs": 1152,
+        "step_down_rate": 0.3351,
+        "median_ratio": 1.4458,
+        "gs10": 3.2142,
+        "gs10_change": -0.0425
+      },
+      {
+        "year": 2011.0,
+        "n_pairs": 1520,
+        "step_down_rate": 0.2395,
+        "median_ratio": 1.9254,
+        "gs10": 2.7858,
+        "gs10_change": -0.4283
+      },
+      {
+        "year": 2012.0,
+        "n_pairs": 1930,
+        "step_down_rate": 0.2938,
+        "median_ratio": 1.6796,
+        "gs10": 1.8025,
+        "gs10_change": -0.9833
+      },
+      {
+        "year": 2013.0,
+        "n_pairs": 3044,
+        "step_down_rate": 0.2819,
+        "median_ratio": 1.6838,
+        "gs10": 2.3508,
+        "gs10_change": 0.5483
+      },
+      {
+        "year": 2014.0,
+        "n_pairs": 3715,
+        "step_down_rate": 0.2248,
+        "median_ratio": 2.0,
+        "gs10": 2.5408,
+        "gs10_change": 0.19
+      },
+      {
+        "year": 2015.0,
+        "n_pairs": 3467,
+        "step_down_rate": 0.1987,
+        "median_ratio": 2.1739,
+        "gs10": 2.1358,
+        "gs10_change": -0.405
+      }
+    ],
+    "corr_rate_level": {
+      "r": 0.1222,
+      "ci": [
+        -0.4597,
+        0.6308
+      ],
+      "p": 0.690735330529865,
+      "n_years": 13
+    },
+    "corr_rate_change": {
+      "r": -0.1618,
+      "ci": [
+        -0.6544,
+        0.4273
+      ],
+      "p": 0.597519450589725,
+      "n_years": 13
+    },
+    "corr_rate_level_vs_median_markup": {
+      "r": -0.4965,
+      "ci": [
+        -0.8225,
+        0.075
+      ],
+      "p": 0.08436450001775304,
+      "n_years": 13
+    },
+    "corr_rate_level_lag1": {
+      "r": 0.0656,
+      "ci": [
+        -0.5282,
+        0.6163
+      ],
+      "p": 0.8395836711359446,
+      "n_years": 12
+    },
+    "event_windows": {
+      "dotcom_bust_2000_2002": null,
+      "mid_cycle_2004_2007": 0.2689,
+      "gfc_2008_2009": 0.3392,
+      "zirp_2010_2015": 0.2623
+    }
+  },
+  "track6_track_record": {
+    "founder_question": {
+      "founder_identity_available": false,
+      "conclusion": "No founder or person identifier exists in any pinned source. The serial-founder question is not answerable from this data and is reported as unbuilt rather than approximated.",
+      "per_source": {
+        "cb_companies": [],
+        "cb_rounds": [],
+        "cb_acquisitions": [],
+        "cb_investments": [],
+        "yc_all": []
+      }
+    },
+    "substitute_question": "Does INVESTOR prior-deal count predict first-round size, follow-on speed and shutdown? This is not the founder question and is not a proxy for it.",
+    "n_companies_with_investor_data": 20046,
+    "median_max_investor_prior_deals": 14.0,
+    "first_round_size": {
+      "coef": 0.1211,
+      "ci": [
+        0.1074,
+        0.1349
+      ],
+      "p": 9.042404883267277e-67,
+      "n": 16455,
+      "interpreted": "12.9% larger first round per e-fold in prior deals [11.3%, 14.4%]"
+    },
+    "months_to_second_round": {
+      "coef": -0.8322,
+      "ci": [
+        -1.0407,
+        -0.6236
+      ],
+      "p": 5.229717759918784e-15,
+      "n": 9957,
+      "interpreted": "-0.83 months per e-fold in prior deals"
+    },
+    "shutdown_logit": {
+      "coef": -0.0819,
+      "ci": [
+        -0.1088,
+        -0.055
+      ],
+      "p": 2.44417316685653e-09,
+      "n": 20046,
+      "interpreted": "odds ratio 0.921 [0.897, 0.947]"
+    },
+    "network_vs_volume": {
+      "n": 20046,
+      "spearman_deals_vs_degree": 0.852,
+      "spearman_degree_vs_eigen": 0.9636,
+      "first_round_size": {
+        "deals_only_adj_r2": 0.5842,
+        "degree_only_adj_r2": 0.6139,
+        "both_adj_r2": 0.6323,
+        "degree_beats_deals": true,
+        "joint_model": {
+          "log_prior_deals_coef": -0.3286,
+          "log_degree_coef": 0.4922,
+          "note": "The deal-count coefficient turns negative here. Read as: holding network breadth fixed, doing more deals predicts SMALLER first cheques, which is the high-volume seed fund showing up. At Spearman 0.85 the two coefficients are not separately well identified, so this is a direction, not a magnitude."
+        }
+      },
+      "shutdown": {
+        "deals_only_odds_ratio": 0.9214,
+        "degree_only_odds_ratio": 0.9376,
+        "joint_degree_odds_ratio": 0.9923,
+        "joint_degree_p": 0.7455985015766198,
+        "degree_adds_nothing": true
+      },
+      "verdict": "For round size, network breadth is the better measure and largely supersedes deal count. For shutdown, it is the reverse: degree predicts on its own but adds nothing once deal count is included. Neither is a measure of investor skill, and the network is built only from co-investments Crunchbase recorded, which track 8 shows is uneven."
+    },
+    "weighted_network_check": {
+      "spearman_degree_vs_weighted_strength": 0.9978,
+      "adj_r2": {
+        "degree_only": 0.6139,
+        "weighted_strength_only": 0.606,
+        "prior_cheque_only": 0.5949,
+        "all_three": 0.6157
+      },
+      "weighting_helps": false,
+      "collinearity_warning": {
+        "log_degree_coef": 0.3693,
+        "log_strength_coef": -0.0935,
+        "both_significant": true,
+        "opposite_signs": true,
+        "note": "Do not interpret these. Two predictors correlated at 0.998 will produce exactly this pattern regardless of the underlying truth."
+      },
+      "verdict": "Weighting co-investment edges by round size does not separate breadth from capitalisation: the weighted and unweighted measures are the same variable at rank 0.998, and weighting does not improve fit."
+    },
+    "caveat": "Investor experience is measured by deal count, which rewards high-volume seed funds as much as high-performing ones. It is a measure of activity, not of quality, and the association with round size is at least partly the mechanical fact that large funds write large cheques."
+  },
+  "track7_falsification": {
+    "cross_source_outcome_agreement": {
+      "n_matched": 449,
+      "match_methods": {
+        "both": 378,
+        "name": 41,
+        "domain": 30
+      },
+      "exact_agreement_rate": 0.5122,
+      "dead_alive_agreement_rate": 0.7216,
+      "yc_says_dead_cb_says_alive": 117,
+      "cb_says_dead_yc_says_alive": 8,
+      "confusion": {
+        "acquired": {
+          "acquired": 81,
+          "active": 84,
+          "shutdown": 8
+        },
+        "active": {
+          "acquired": 1,
+          "active": 87,
+          "shutdown": 0
+        },
+        "ipo": {
+          "acquired": 0,
+          "active": 9,
+          "shutdown": 0
+        },
+        "shutdown": {
+          "acquired": 13,
+          "active": 104,
+          "shutdown": 62
+        }
+      },
+      "reading": "Crunchbase's 2015 snapshot cannot see shutdowns that happened after 2015, so YC-dead / CB-alive is expected and is not a contradiction. The reverse direction is the one that would indicate a labelling problem."
+    },
+    "placebo_break_years": {
+      "by_break_year": {
+        "2000": {
+          "interaction_coef": 0.1562,
+          "p": 0.4550222327149872
+        },
+        "2001": {
+          "interaction_coef": 0.5253,
+          "p": 0.006760495833166093
+        },
+        "2002": {
+          "interaction_coef": 0.1741,
+          "p": 0.15489456575833857
+        },
+        "2003": {
+          "interaction_coef": 0.0956,
+          "p": 0.3105935900733342
+        },
+        "2004": {
+          "interaction_coef": 0.2468,
+          "p": 0.0029952747013445393
+        },
+        "2005": {
+          "interaction_coef": 0.2712,
+          "p": 7.083920605349908e-05
+        },
+        "2006": {
+          "interaction_coef": 0.2918,
+          "p": 1.691351326088922e-07
+        },
+        "2007": {
+          "interaction_coef": 0.3027,
+          "p": 1.765663729185881e-09
+        },
+        "2008": {
+          "interaction_coef": 0.3996,
+          "p": 4.7086704037124e-17
+        },
+        "2009": {
+          "interaction_coef": 0.4154,
+          "p": 2.4839005859654466e-18
+        },
+        "2010": {
+          "interaction_coef": 0.4228,
+          "p": 9.038358694959977e-18
+        }
+      },
+      "n_significant": 8,
+      "n_tested": 11,
+      "largest_interaction_at": 2001,
+      "verdict": "2008 is not a uniquely good break; the premium grows across most candidate breaks, which means the finding is 'the hub premium rose through the 2000s', not 'something happened in 2008'"
+    },
+    "bootstrap_tail_verdict": {
+      "n_boot": 200,
+      "alpha_median": 2.0293,
+      "alpha_ci": [
+        1.9203,
+        2.1523
+      ],
+      "top_1pct_share_ci": [
+        0.1656,
+        0.249
+      ],
+      "share_favouring_power_law": 0.0,
+      "share_decisive_at_p05": 0.25,
+      "verdict": "the power-law-vs-lognormal verdict is not identified by this sample; the concentration statistic is"
+    },
+    "power_law_null_calibration": {
+      "n_sim": 200,
+      "observed_p": 0.0828,
+      "observed_favours": "lognormal",
+      "null_share_favouring_lognormal": 0.52,
+      "null_share_decisively_lognormal": 0.0,
+      "verdict": "the observed lognormal lean is within what a true power law produces; track 2 must say 'not distinguishable', not 'not a power law'"
+    },
+    "permutation_rate_correlation": {
+      "observed_r": 0.1222,
+      "permutation_p": 0.6873,
+      "n_years": 13,
+      "verdict": "no detectable relationship between the rate level and the step-down rate at this sample size"
+    },
+    "shutdown_lag_sweep": {
+      "by_lag": {
+        "lag_0m": {
+          "slow_vs_fast_hazard_ratio": 0.6553,
+          "ci": [
+            0.5309,
+            0.8089
+          ],
+          "n": 13944,
+          "n_events": 398
+        },
+        "lag_12m": {
+          "slow_vs_fast_hazard_ratio": 0.7965,
+          "ci": [
+            0.6912,
+            0.9179
+          ],
+          "n": 14658,
+          "n_events": 1112
+        },
+        "lag_18m": {
+          "slow_vs_fast_hazard_ratio": 0.8775,
+          "ci": [
+            0.7604,
+            1.0127
+          ],
+          "n": 14658,
+          "n_events": 1112
+        },
+        "lag_24m": {
+          "slow_vs_fast_hazard_ratio": 0.9854,
+          "ci": [
+            0.8523,
+            1.1392
+          ],
+          "n": 14658,
+          "n_events": 1112
+        },
+        "lag_36m": {
+          "slow_vs_fast_hazard_ratio": 1.2058,
+          "ci": [
+            1.0402,
+            1.3978
+          ],
+          "n": 14658,
+          "n_events": 1112
+        }
+      },
+      "hr_range": [
+        0.6553,
+        1.2058
+      ],
+      "all_cis_cross_one": false,
+      "verdict": "velocity result depends materially on the assumed shutdown lag"
+    }
+  },
+  "track8_coverage": {
+    "question": "how much of this repo measures what happened versus what got recorded?",
+    "coverage_vs_known_universe": {
+      "universe": "YC batches 2005-2013",
+      "n_universe": 559,
+      "overall_coverage": 0.8032,
+      "match_methods": {
+        "both": 378,
+        "none": 103,
+        "name": 41,
+        "domain": 30,
+        "conflict": 7
+      },
+      "both_methods_agree_share": 0.6762,
+      "conflict_share": 0.0125,
+      "coverage_bay_area": 0.8438,
+      "coverage_elsewhere": 0.7143,
+      "coverage_gap_pp": 12.95,
+      "coverage_by_yc_status": {
+        "Acquired": {
+          "rate": 0.8872,
+          "n": 195
+        },
+        "Active": {
+          "rate": 0.7928,
+          "n": 111
+        },
+        "Inactive": {
+          "rate": 0.7336,
+          "n": 244
+        },
+        "Public": {
+          "rate": 1.0,
+          "n": 9
+        }
+      },
+      "coverage_by_batch_year": {
+        "2005": 1.0,
+        "2006": 0.8333,
+        "2007": 0.9062,
+        "2008": 0.814,
+        "2009": 0.7857,
+        "2010": 0.7937,
+        "2011": 0.819,
+        "2012": 0.7651,
+        "2013": 0.7959
+      },
+      "logit_bay_odds_ratio": 2.3009,
+      "logit_bay_ci": [
+        1.4665,
+        3.61
+      ],
+      "logit_bay_p": 0.0002875896528453371,
+      "logit_dead_odds_ratio": 0.4487,
+      "logit_dead_ci": [
+        0.288,
+        0.6992
+      ],
+      "note": "Reported coverage is a lower bound: a company Crunchbase holds under both a different name and a different domain counts here as absent, as does one where the two matching methods point at different Crunchbase companies."
+    },
+    "orphan_first_rounds": {
+      "definition": "first recorded equity round is Series B or later, which implies unrecorded earlier rounds",
+      "overall_rate": 0.1285,
+      "rate_pre_2008": 0.2728,
+      "rate_2008_onward": 0.0661,
+      "rate_by_year": {
+        "1999": 0.2674,
+        "2000": 0.2473,
+        "2001": 0.4099,
+        "2002": 0.4338,
+        "2003": 0.3693,
+        "2004": 0.3637,
+        "2005": 0.2746,
+        "2006": 0.209,
+        "2007": 0.2162,
+        "2008": 0.1248,
+        "2009": 0.0708,
+        "2010": 0.0651,
+        "2011": 0.0554,
+        "2012": 0.0493
+      },
+      "rate_by_hub": {
+        "False": 0.1214,
+        "True": 0.1644
+      },
+      "reading": "Round histories are truncated far more often in older cohorts. Crunchbase was founded in 2007, so pre-2008 rounds were entered retrospectively and incompletely. 'First round' therefore does not mean the same thing in 2002 as it does in 2012, which is a direct threat to any pre/post comparison anchored on the first round."
+    },
+    "amount_missingness": {
+      "n_rounds": 69238,
+      "n_companies": 32314,
+      "overall_recorded_rate": 0.8749,
+      "recorded_rate_hub": 0.8861,
+      "recorded_rate_non_hub": 0.8721,
+      "hub_odds_ratio": 1.0694,
+      "hub_ci_clustered": [
+        0.9926,
+        1.1522
+      ],
+      "hub_ci_iid_do_not_use": [
+        1.0053,
+        1.1377
+      ],
+      "hub_p_clustered": 0.07762381027715354,
+      "hub_p_iid": 0.033500011671673276,
+      "clustering_changes_the_verdict": true,
+      "recorded_rate_by_stage": {
+        "secondary": 0.2338,
+        "other": 0.3434,
+        "crowdfunding": 0.6875,
+        "seed": 0.7607,
+        "pre_seed": 0.8003,
+        "series_a": 0.876,
+        "growth_pe": 0.8788,
+        "series_b": 0.933,
+        "venture_unspecified": 0.9349,
+        "grant": 0.9429,
+        "series_c": 0.9441,
+        "series_d": 0.9493,
+        "series_e_plus": 0.9566,
+        "post_ipo": 0.9814,
+        "debt": 0.9858
+      },
+      "reading": "Amounts are recorded least often for the smallest and least formal round types (seed, crowdfunding, secondary) and almost always for the largest. Observed round sizes are therefore biased upward relative to all rounds that happened, most severely at the small end. The stage pattern is large and unambiguous; the hub difference is not, once rounds are correctly treated as clustered within companies."
+    },
+    "track4_under_coverage_control": {
+      "all_companies": {
+        "n": 17362,
+        "premium_pct": 30.61,
+        "premium_pre2008_pct": 1.41,
+        "premium_post2008_pct": 51.22,
+        "interaction_p": 4.7086704037124e-17
+      },
+      "complete_histories_only": {
+        "n": 14670,
+        "premium_pct": 32.52,
+        "premium_pre2008_pct": -6.52,
+        "premium_post2008_pct": 52.62,
+        "interaction_p": 4.901237370104071e-17
+      },
+      "verdict": "track 4 survives: dropping companies with truncated round histories leaves the premium and its growth essentially unchanged"
+    },
+    "ipw_reweighted_headlines": {
+      "model_coefficients": {
+        "Intercept": 1.5646,
+        "bay": 0.8087,
+        "dead": -0.8079,
+        "yr_c": -0.1544
+      },
+      "weight_range": [
+        0.8505,
+        1.4137
+      ],
+      "shutdown_rate": {
+        "unweighted": 0.1288,
+        "ipw": 0.1477,
+        "change_pp": 1.89
+      },
+      "hub_premium_pct": {
+        "unweighted": 30.61,
+        "ipw": 31.49
+      },
+      "hub_premium_by_era": {
+        "unweighted": {
+          "pre2008_pct": 1.41,
+          "post2008_pct": 51.22
+        },
+        "ipw": {
+          "pre2008_pct": 1.1,
+          "post2008_pct": 51.64
+        }
+      },
+      "verdict": "Correcting for which companies get recorded moves the shutdown rate up by 1.9 percentage points and leaves the hub premium essentially unchanged. The shutdown direction is the expected one: dead companies are recorded less often, so the observed rate is a floor.",
+      "scope": "Corrects company presence only, not amount recording. Weights are fit on YC-backed companies in 2005-2013 and extrapolated to the full cohort, so these are indicative corrections rather than corrected estimates."
+    },
+    "bias_direction": "Coverage is higher for Bay Area companies and for companies that ended well. Both work against the findings rather than for them: if small non-hub rounds are the ones going unrecorded, observed non-hub rounds are selected to be larger, which biases the measured hub premium DOWNWARD. Likewise, if dead companies are recorded less often, every shutdown rate in this repo is a floor. The one direction that would be convenient, coverage inflating the headline findings, is not what the data shows."
+  },
+  "track10_label_dynamics": {
+    "question": "how much of an outcome label is the company, and how much is the curator?",
+    "what_this_measures": "The date a label changed, never the date something happened to the company.",
+    "n_transitions": 45,
+    "transition_counts": {
+      "Active -> Acquired": 15,
+      "Active -> Inactive": 29,
+      "Inactive -> Acquired": 1
+    },
+    "relabelling_rate": {
+      "observation_window": {
+        "first_day": "2026-06-30",
+        "last_day": "2026-08-30",
+        "n_days_observed": 62,
+        "span_days": 62
+      },
+      "directory_size": 6144,
+      "status_changes_observed": 45,
+      "to_inactive": 29,
+      "to_acquired": 16,
+      "annualised_changes": 265.1,
+      "annualised_changes_ci": [
+        193.4,
+        354.7
+      ],
+      "annualised_share_of_directory_pct": 4.31,
+      "reading": "A snapshot of this directory goes out of date at roughly this rate. Any outcome rate computed from a single download measures the labelling process as much as it measures the companies."
+    },
+    "label_lag": {
+      "to_inactive": {
+        "n": 29,
+        "median_years_batch_to_label": 4.57,
+        "iqr_years": [
+          3.18,
+          6.17
+        ],
+        "min_years": 0.55,
+        "max_years": 13.65,
+        "share_over_5_years": 0.414
+      },
+      "to_acquired": {
+        "n": 16,
+        "median_years_batch_to_label": 3.34,
+        "iqr_years": [
+          2.62,
+          4.73
+        ],
+        "min_years": 1.16,
+        "max_years": 13.65,
+        "share_over_5_years": 0.25
+      },
+      "reading": "This is the age of the company when the label moved, not how long it took to die. It bounds the problem from one side: a batch younger than the typical labelling age cannot yet have accumulated its shutdowns, so a cross-sectional shutdown rate for recent batches is censored by construction rather than low."
+    },
+    "censoring_implication": {
+      "n_death_labels": 29,
+      "median_age_at_death_label_years": 4.57,
+      "first_quartile_age_years": 3.18,
+      "youngest_batch_year_past_median_label_age": 2021,
+      "batches_still_accumulating": [
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "reading": "Batches from 2022 onward are younger than the median age at which a death label lands, so their observed shutdown rates are censored rather than low. Track 8's coverage window (2005-2013) sits entirely on the mature side of this line, which is why that analysis is unaffected."
+    },
+    "resurrections": 1
+  },
+  "track9_specification_curve": {
+    "question": "do our own headline results survive every defensible version of the analysis?",
+    "hub_premium": {
+      "label": "Bay Area first-round premium (%)",
+      "n_specifications": 512,
+      "median": 32.5858,
+      "range": [
+        8.7166,
+        58.6247
+      ],
+      "iqr": [
+        25.6831,
+        40.9093
+      ],
+      "share_same_sign_as_median": 1.0,
+      "share_significant_at_05": 1.0,
+      "share_significant_and_same_sign": 1.0,
+      "preferred_specification_estimate": 30.6079,
+      "preferred_specification_percentile": 40.6,
+      "min_n": 9077
+    },
+    "velocity": {
+      "label": "Shutdown odds ratio, slow vs fast",
+      "n_specifications": 256,
+      "median": 1.0881,
+      "range": [
+        0.7554,
+        1.2887
+      ],
+      "iqr": [
+        1.0135,
+        1.1833
+      ],
+      "share_same_sign_as_median": 0.8008,
+      "share_significant_at_05": 0.0,
+      "share_significant_and_same_sign": 0.0,
+      "preferred_specification_estimate": 1.2284,
+      "preferred_specification_percentile": 87.1,
+      "min_n": 4543
+    },
+    "verdict": "The hub premium is robust: it keeps its sign and significance in 100% of 512 defensible specifications. The velocity null is robust in the opposite direction: only 0% of 256 specifications find any significant effect, which is close to what chance alone would produce.",
+    "honesty_note": "The preferred-specification percentile is the number to read first. A preferred estimate sitting at an extreme of its own curve would indicate the analysis was steered, whether or not anyone intended it."
+  }
+}

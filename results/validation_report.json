@@ -1,0 +1,134 @@
+{
+  "n_checks": 16,
+  "n_failed": 0,
+  "checks": [
+    {
+      "name": "company_id_unique",
+      "kind": "structural",
+      "passed": true,
+      "detail": "0 duplicate company ids",
+      "value": null,
+      "expected": null
+    },
+    {
+      "name": "round_id_unique",
+      "kind": "structural",
+      "passed": true,
+      "detail": "0 duplicate round ids",
+      "value": null,
+      "expected": null
+    },
+    {
+      "name": "rounds_map_to_companies",
+      "kind": "structural",
+      "passed": true,
+      "detail": "every round belongs to a company in the company frame",
+      "value": null,
+      "expected": null
+    },
+    {
+      "name": "no_future_rounds",
+      "kind": "structural",
+      "passed": true,
+      "detail": "latest round date 2015-12-04 00:00:00 vs snapshot 2015-12-04",
+      "value": null,
+      "expected": null
+    },
+    {
+      "name": "no_negative_amounts",
+      "kind": "structural",
+      "passed": true,
+      "detail": "no negative raise amounts",
+      "value": null,
+      "expected": null
+    },
+    {
+      "name": "outcome_labels_closed",
+      "kind": "structural",
+      "passed": true,
+      "detail": "outcome values: ['acquired', 'active', 'ipo', 'shutdown']",
+      "value": null,
+      "expected": null
+    },
+    {
+      "name": "cohort_durations_positive",
+      "kind": "structural",
+      "passed": true,
+      "detail": "all cohort durations are strictly positive",
+      "value": null,
+      "expected": null
+    },
+    {
+      "name": "acq_value_only_on_acquired",
+      "kind": "structural",
+      "passed": true,
+      "detail": "exit value attached only to acquisitions",
+      "value": null,
+      "expected": null
+    },
+    {
+      "name": "second_round_after_first",
+      "kind": "structural",
+      "passed": true,
+      "detail": "no company raises its second round before its first",
+      "value": null,
+      "expected": null
+    },
+    {
+      "name": "yc_no_rounds",
+      "kind": "structural",
+      "passed": true,
+      "detail": "YC source carries no round data, as documented",
+      "value": null,
+      "expected": null
+    },
+    {
+      "name": "founding_year_coverage",
+      "kind": "structural",
+      "passed": true,
+      "detail": "51031/66368 companies have a usable founding year",
+      "value": 0.7689,
+      "expected": null
+    },
+    {
+      "name": "acq_price_disclosure_rate",
+      "kind": "structural",
+      "passed": true,
+      "detail": "acquisition price disclosed for 27.9% of acquisitions (this is the sample-selection problem track 2 is built around)",
+      "value": 0.279,
+      "expected": null
+    },
+    {
+      "name": "round_amount_coverage",
+      "kind": "structural",
+      "passed": true,
+      "detail": "82.6% of rounds report a raise amount",
+      "value": 0.8261,
+      "expected": null
+    },
+    {
+      "name": "seed_to_series_a_rate",
+      "kind": "external",
+      "passed": true,
+      "detail": "19.1% of seed-first cohort companies later record a Series A; published industry estimates for the era sit roughly in the 15-30% band",
+      "value": 0.1913,
+      "expected": "0.15-0.30 (order of magnitude only)"
+    },
+    {
+      "name": "bay_area_dollar_share_us",
+      "kind": "external",
+      "passed": true,
+      "detail": "Bay Area captures 29.3% of US venture dollars in the parsed data; industry reporting for the period puts it around 35-45%",
+      "value": 0.2934,
+      "expected": "0.35-0.45"
+    },
+    {
+      "name": "yc_shutdown_rate_mature_batches",
+      "kind": "external",
+      "passed": true,
+      "detail": "32.0% of YC companies from 2005-2019 batches are labelled Inactive",
+      "value": 0.3199,
+      "expected": "broad plausibility band only"
+    }
+  ]
+}
